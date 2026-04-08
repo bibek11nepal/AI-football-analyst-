@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Football Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">⚽</span>
+      <div>
+        <div class="logo-title">AI ANALYST</div>
+        <div class="logo-sub">Powered by Gemini</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-section="analyzer">Match Analyzer</button>
+      <button class="nav-btn" data-section="predictor">Predictor</button>
+      <button class="nav-btn" data-section="chatbot">The Gaffer AI</button>
+      <button class="nav-btn" data-section="image">Formation Vision</button>
+    </nav>
+    <div class="live-badge">
+      <span class="pulse-dot"></span> LIVE AI
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO TICKER ──────────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>⚽ REAL MADRID 2–1 BARCELONA &nbsp;·&nbsp;</span>
+    <span>🔴 ARSENAL 3–0 CHELSEA &nbsp;·&nbsp;</span>
+    <span>🏆 UCL SEMI-FINALS PREVIEW &nbsp;·&nbsp;</span>
+    <span>📊 AI TACTICAL INSIGHTS &nbsp;·&nbsp;</span>
+    <span>🌟 MBAPPE RATED 9.2/10 &nbsp;·&nbsp;</span>
+    <span>⚽ REAL MADRID 2–1 BARCELONA &nbsp;·&nbsp;</span>
+    <span>🔴 ARSENAL 3–0 CHELSEA &nbsp;·&nbsp;</span>
+    <span>🏆 UCL SEMI-FINALS PREVIEW &nbsp;·&nbsp;</span>
+    <span>📊 AI TACTICAL INSIGHTS &nbsp;·&nbsp;</span>
+    <span>🌟 MBAPPE RATED 9.2/10 &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ── MAIN ─────────────────────────────────────────────────────── -->
+<main class="main-content">
+
+  <!-- ① MATCH ANALYZER ────────────────────────────────────────── -->
+  <section id="analyzer" class="panel active">
+    <div class="panel-header">
+      <div class="panel-icon">📊</div>
+      <div>
+        <h2>Match Analyzer</h2>
+        <p>Paste match stats and get a TV-pundit-level breakdown</p>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <div class="input-col">
+        <label class="field-label">Match Statistics</label>
+        <textarea id="analyzerInput" class="input-area" rows="12" placeholder="Paste match stats here. Example:
+
+Manchester City vs Arsenal — Premier League
+Final Score: 2-1
+
+Man City: 58% possession, 16 shots (6 on target), 487 passes, xG 2.1, 8 corners
+Arsenal: 42% possession, 9 shots (3 on target), 341 passes, xG 0.9, 4 corners
+
+Goals: Haaland 34', De Bruyne 67' | Arsenal: Saka 79'
+Key Cards: Partey (Arsenal) — Yellow 55'
+Man of the Match: De Bruyne (City) — 2 assists, 94% pass accuracy"></textarea>
+
+        <div class="example-chips">
+          <span class="chip-label">Quick fill:</span>
+          <button class="chip" onclick="fillAnalyzerExample()">Premier League Example</button>
+          <button class="chip" onclick="fillAnalyzerExample2()">Champions League Example</button>
+        </div>
+
+        <button class="btn-primary" onclick="analyzeMatch()">
+          <span class="btn-icon">🔍</span> Analyze Match
+        </button>
+      </div>
+
+      <div class="output-col">
+        <div class="output-box" id="analyzerOutput">
+          <div class="output-placeholder">
+            <span class="ph-icon">📋</span>
+            <p>Your AI analysis will appear here</p>
+            <p class="ph-sub">Paste match data and click Analyze</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② MATCH PREDICTOR ───────────────────────────────────────── -->
+  <section id="predictor" class="panel">
+    <div class="panel-header">
+      <div class="panel-icon">🎯</div>
+      <div>
+        <h2>Match Predictor</h2>
+        <p>Enter team stats and form — get a data-driven prediction</p>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <div class="input-col">
+        <label class="field-label">Team Information & Form</label>
+        <textarea id="predictorInput" class="input-area" rows="12" placeholder="Enter team details. Example:
+
+UPCOMING MATCH: Liverpool vs Real Madrid — UCL Final
+
+Liverpool:
+- Current Form: W W W D W (last 5)
+- Goals scored last 5: 14 | Conceded: 4
+- Key players: Salah (18 goals), Nunez (12 goals), Alisson (GK, 0.8 goals conceded/game)
+- Injuries: Diogo Jota (out), Trent Alexander-Arnold (doubt)
+- Home/Away: Neutral venue
+- Avg possession: 54%
+
+Real Madrid:
+- Current Form: W W L W W (last 5)
+- Goals scored last 5: 10 | Conceded: 6
+- Key players: Vinicius Jr (21 goals), Bellingham (16 goals), Courtois (GK)
+- Injuries: None significant
+- UCL record: W4 D1 L0 this season"></textarea>
+
+        <div class="example-chips">
+          <span class="chip-label">Quick fill:</span>
+          <button class="chip" onclick="fillPredictorExample()">EPL Derby</button>
+          <button class="chip" onclick="fillPredictorExample2()">UCL Final</button>
+        </div>
+
+        <button class="btn-primary" onclick="predictMatch()">
+          <span class="btn-icon">🎯</span> Generate Prediction
+        </button>
+      </div>
+
+      <div class="output-col">
+        <div class="output-box" id="predictorOutput">
+          <div class="output-placeholder">
+            <span class="ph-icon">🔮</span>
+            <p>Your prediction will appear here</p>
+            <p class="ph-sub">Enter team data and click Predict</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ CHATBOT ───────────────────────────────────────────────── -->
+  <section id="chatbot" class="panel">
+    <div class="panel-header">
+      <div class="panel-icon">💬</div>
+      <div>
+        <h2>The Gaffer AI</h2>
+        <p>Your personal football expert — ask anything</p>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot-msg">
+          <div class="msg-avatar">⚽</div>
+          <div class="msg-bubble">
+            <strong>The Gaffer</strong>
+            <p>Alright, welcome. I'm The Gaffer — your AI football analyst. Ask me anything: tactics, transfers, formations, history, player ratings, you name it. Let's talk football.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-questions">
+        <span class="chip-label">Try asking:</span>
+        <button class="qchip" onclick="askQuick('Why is Manchester United struggling this season?')">Man United struggles</button>
+        <button class="qchip" onclick="askQuick('Explain the 4-3-3 formation and its strengths')">Explain 4-3-3</button>
+        <button class="qchip" onclick="askQuick('Who is the best midfielder in the world right now and why?')">Best midfielder?</button>
+        <button class="qchip" onclick="askQuick('What makes Pep Guardiola such a great manager?')">Pep Guardiola</button>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Ask The Gaffer anything about football..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn-send" onclick="sendChat()">Send ➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ IMAGE ANALYZER ───────────────────────────────────────── -->
+  <section id="image" class="panel">
+    <div class="panel-header">
+      <div class="panel-icon">🖼️</div>
+      <div>
+        <h2>Formation Vision</h2>
+        <p>Upload a football formation image for AI tactical analysis</p>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <div class="input-col">
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('imageInput').click()" ondragover="dragOver(event)" ondrop="dropImage(event)">
+          <div class="upload-inner" id="uploadInner">
+            <span class="upload-icon">📤</span>
+            <p class="upload-title">Drop formation image here</p>
+            <p class="upload-sub">or click to browse</p>
+            <p class="upload-formats">PNG, JPG, GIF supported</p>
+          </div>
+          <img id="imagePreview" class="image-preview hidden" alt="Preview" />
+        </div>
+
+        <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="previewImage(event)" />
+
+        <div class="upload-tips">
+          <strong>💡 Tips for best results:</strong>
+          <ul>
+            <li>Football formation diagrams (hand-drawn or digital)</li>
+            <li>Tactical board screenshots</li>
+            <li>Match formation screenshots from apps</li>
+            <li>Whiteboard or notebook diagrams</li>
+          </ul>
+        </div>
+
+        <button class="btn-primary" onclick="analyzeImage()" id="analyzeImageBtn" disabled>
+          <span class="btn-icon">🔬</span> Analyze Formation
+        </button>
+      </div>
+
+      <div class="output-col">
+        <div class="output-box" id="imageOutput">
+          <div class="output-placeholder">
+            <span class="ph-icon">🗺️</span>
+            <p>Formation analysis will appear here</p>
+            <p class="ph-sub">Upload a football diagram to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>⚽ AI Football Analyst — Powered by Google Gemini</span>
+    <span>Built for Hackathon 2025</span>
+  </div>
+</footer>
+
+<!-- ── LOADING OVERLAY ──────────────────────────────────────────── -->
+<div class="loading-overlay hidden" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Analyzing...</div>
+    <div class="loading-sub">The Gaffer is thinking</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
